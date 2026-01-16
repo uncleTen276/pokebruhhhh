@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="ui-layer">
+            <!-- Battle UI will be injected here -->
+            <div id="battle-ui" class="hidden">
+                <div id="battle-scene">
+                    <div id="opponent-status" class="status-box">
+                        <h3 id="opp-name">Snake</h3>
+                        <div class="hp-bar-container">
+                            <div id="opp-hp-bar" class="hp-bar"></div>
+                        </div>
+                        <p>HP: <span id="opp-hp-text">100/100</span></p>
+                    </div>
+                     <div id="opponent-sprite-container">
+                        <!-- Opponent Visual -->
+                        <div id="opp-visual"></div>
+                    </div>
+                </div>
+                
+                <div id="player-battle-area">
+                    <div id="player-sprite-container">
+                        <!-- Player Pokemon Visual -->
+                         <div id="player-visual"></div>
+                    </div>
+                    <div id="player-status" class="status-box">
+                        <h3 id="player-name">My Pokemon</h3>
+                         <div class="hp-bar-container">
+                            <div id="player-hp-bar" class="hp-bar"></div>
+                        </div>
+                        <p>HP: <span id="player-hp-text">100/100</span></p>
+                    </div>
+                </div>
+
+                <div id="battle-menu">
+                    <div id="message-box">A wild Pokemon appeared!</div>
+                    <div id="actions">
+                        <button id="btn-fight" class="action-btn">Fight</button>
+                        <button id="btn-catch" class="action-btn">Catch</button>
+                        <button id="btn-run" class="action-btn">Run</button>
+                    </div>
+                    <div id="skills-menu" class="hidden">
+                        <!-- Skills will be generated here -->
+                        <button id="btn-back" class="action-btn">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="engine.js"></script>
+    <script src="battle.js"></script>
+    <script src="world.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #222;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    background-color: #000;
+}
+
+canvas {
+    display: block;
+    background-color: #4CAF50; /* Grass color default */
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas if needed, but Battle UI will re-enable pointer-events */
+}
+
+#battle-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Battle Scene Layout */
+#battle-scene {
+    flex: 2;
+    position: relative;
+    padding: 20px;
+}
+
+#player-battle-area {
+    flex: 1;
+    position: relative;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.status-box {
+    background: #fff;
+    color: #000;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #555;
+    width: 250px;
+}
+
+.hp-bar-container {
+    width: 100%;
+    height: 15px;
+    background-color: #ddd;
+    border-radius: 5px;
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+.hp-bar {
+    width: 100%;
+    height: 100%;
+    background-color: #4CAF50;
+    transition: width 0.3s;
+}
+
+#opponent-status {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+#opponent-sprite-container {
+    position: absolute;
+    top: 60px;
+    right: 60px;
+}
+
+#player-status {
+    margin-bottom: 20px;
+}
+
+#player-sprite-container {
+    margin-bottom: 20px;
+    margin-left: 50px;
+}
+
+/* Visual Placeholders for Sprites */
+/* Visual Placeholders for Sprites */
+#opp-visual, #player-visual {
+    width: 120px;
+    height: 120px;
+    border-radius: 0 !important;
+    background-color: transparent; /* Try to default to transparent */
+}
+/* Default colors removed, handled by JS if sprite missing */
+
+/* Battle Menu */
+#battle-menu {
+    height: 150px;
+    background-color: #333;
+    border-top: 4px solid #fff;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#message-box {
+    flex: 2;
+    background: #222;
+    border: 2px solid #666;
+    padding: 10px;
+    font-size: 1.2em;
+    margin-right: 10px;
+    border-radius: 5px;
+}
+
+#actions, #skills-menu {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.action-btn {
+    background-color: #555;
+    color: white;
+    border: 2px solid #777;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.action-btn:hover {
+    background-color: #777;
+}
+
+.action-btn:active {
+    background-color: #999;
+}
